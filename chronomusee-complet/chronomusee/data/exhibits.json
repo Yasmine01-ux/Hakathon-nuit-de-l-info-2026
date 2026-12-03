@@ -1,0 +1,173 @@
+[
+  {
+    "id": "dessalement-solaire-2034",
+    "title": "Micro-stations de dessalement solaire passif",
+    "year": 2034,
+    "room": "Écologie & Énergie",
+    "expo_type": "ephemere_2046",
+    "creator": "Collectif Méditerranée Open-Hardware",
+    "summary": "Système modulaire à membrane biosourcée transformant l'eau de mer en eau potable sans électricité réseau.",
+    "impact": "Déployé dans 120 villes côtières arides ; coût divisé par 4.",
+    "memory_status": "net",
+    "tags": [
+      "eau",
+      "énergie",
+      "solaire",
+      "méditerranée",
+      "écologie"
+    ]
+  },
+  {
+    "id": "archives-vivantes-2028",
+    "title": "Archives vivantes des langues menacées",
+    "year": 2028,
+    "room": "Mémoire & Cultures",
+    "expo_type": "permanente",
+    "creator": "Institut des Humanités Numériques",
+    "summary": "Plateforme participative qui conserve prononciations, récits et expressions dans leur contexte culturel.",
+    "impact": "Des communautés documentent et transmettent leurs langues aux nouvelles générations.",
+    "memory_status": "net",
+    "tags": [
+      "langues",
+      "culture",
+      "archives",
+      "mémoire"
+    ]
+  },
+  {
+    "id": "batterie-sodium-2031",
+    "title": "Batterie stationnaire sodium-air",
+    "year": 2031,
+    "room": "Écologie & Énergie",
+    "expo_type": "permanente",
+    "creator": "Laboratoire Énergie Commune",
+    "summary": "Stockage stationnaire fondé sur des matériaux abondants pour accompagner les réseaux renouvelables.",
+    "impact": "Réduit la dépendance aux matériaux critiques dans certains réseaux locaux.",
+    "memory_status": "net",
+    "tags": [
+      "énergie",
+      "batterie",
+      "stockage",
+      "solaire",
+      "éolien"
+    ]
+  },
+  {
+    "id": "agriculture-urbaine-2036",
+    "title": "Serres urbaines à eau circulaire",
+    "year": 2036,
+    "room": "Villes & Vivant",
+    "expo_type": "permanente",
+    "creator": "Atelier Nourrir Demain",
+    "summary": "Serres compactes qui récupèrent l'eau de pluie et réutilisent les eaux de culture après filtration.",
+    "impact": "Production maraîchère de proximité et réduction des pertes d'eau.",
+    "memory_status": "net",
+    "tags": [
+      "agriculture",
+      "ville",
+      "eau",
+      "alimentation",
+      "écologie"
+    ]
+  },
+  {
+    "id": "mobilite-2039",
+    "title": "Réseau de mobilité partagée autonome",
+    "year": 2039,
+    "room": "Villes & Vivant",
+    "expo_type": "ephemere_2046",
+    "creator": "Coopérative Mobilités Ouvertes",
+    "summary": "Navettes électriques mutualisées qui adaptent leurs trajets à la demande des quartiers.",
+    "impact": "Améliore l'accès aux services dans les zones moins desservies.",
+    "memory_status": "net",
+    "tags": [
+      "mobilité",
+      "transport",
+      "ville",
+      "électricité"
+    ]
+  },
+  {
+    "id": "soin-preventif-2041",
+    "title": "Capteurs de prévention non invasifs",
+    "year": 2041,
+    "room": "Santé & Société",
+    "expo_type": "permanente",
+    "creator": "Collectif Santé Préventive",
+    "summary": "Capteurs environnementaux et dispositifs volontaires qui aident à repérer des facteurs de risque du quotidien.",
+    "impact": "Favorise la prévention et l'accompagnement, avec consentement des personnes.",
+    "memory_status": "net",
+    "tags": [
+      "santé",
+      "prévention",
+      "capteurs",
+      "bien-être"
+    ]
+  },
+  {
+    "id": "materiaux-reemploi-2030",
+    "title": "Passeport matière pour le réemploi",
+    "year": 2030,
+    "room": "Matières & Industrie",
+    "expo_type": "permanente",
+    "creator": "Fabrique Circulaire",
+    "summary": "Passeport numérique qui décrit la composition et les possibilités de réemploi des matériaux de construction.",
+    "impact": "Facilite le réemploi et la traçabilité dans les filières du bâtiment.",
+    "memory_status": "net",
+    "tags": [
+      "industrie",
+      "matériaux",
+      "réemploi",
+      "construction",
+      "recyclage"
+    ]
+  },
+  {
+    "id": "efface-1",
+    "title": "Projet Palimpseste",
+    "year": 2032,
+    "room": "Mémoire & Cultures",
+    "expo_type": "archive_fragile",
+    "creator": "Fiche partiellement effacée",
+    "summary": "Les archives disponibles ne permettent pas de décrire cette invention avec fiabilité.",
+    "impact": "Information non vérifiable dans les archives conservées.",
+    "memory_status": "efface",
+    "tags": [
+      "mémoire",
+      "archives",
+      "effacé"
+    ]
+  },
+  {
+    "id": "efface-2",
+    "title": "Prototype Delta",
+    "year": 2037,
+    "room": "Écologie & Énergie",
+    "expo_type": "archive_fragile",
+    "creator": "Fiche partiellement effacée",
+    "summary": "Des fragments de fiche subsistent, mais ils ne suffisent pas à établir la nature du prototype.",
+    "impact": "Information non vérifiable dans les archives conservées.",
+    "memory_status": "efface",
+    "tags": [
+      "énergie",
+      "prototype",
+      "effacé"
+    ]
+  },
+  {
+    "id": "efface-3",
+    "title": "Expérience des Jardins Mobiles",
+    "year": 2040,
+    "room": "Villes & Vivant",
+    "expo_type": "archive_fragile",
+    "creator": "Fiche partiellement effacée",
+    "summary": "Le dossier est incomplet et ne permet pas de confirmer les détails de l'expérience.",
+    "impact": "Information non vérifiable dans les archives conservées.",
+    "memory_status": "efface",
+    "tags": [
+      "ville",
+      "jardin",
+      "effacé"
+    ]
+  }
+]
