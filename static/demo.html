@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Démo – Provoquer des erreurs</title>
+  <script src="/static/errorlog-client.js" data-service="shop-web"></script>
+  <style>
+    :root {
+      --bg: #0f1420;
+      --card: #171d2c;
+      --line: #262e42;
+      --tx: #e6e9f2;
+      --mu: #8a93a8;
+      --ac: #7c3aed;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font: 15px/1.5 system-ui, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--tx);
+    }
+
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 32px 20px;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 24px;
+    }
+
+    p {
+      color: var(--mu);
+      margin: 0 0 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    button {
+      text-align: left;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--tx);
+      cursor: pointer;
+      font: inherit;
+    }
+
+    button:hover {
+      border-color: var(--ac);
+    }
+
+    button small {
+      display: block;
+      color: var(--mu);
+      margin-top: 2px;
+    }
+
+    .lvl {
+      display: inline-block;
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #2a2140;
+      color: #b79cff;
+      margin-bottom: 6px;
+    }
+
+    a.cta {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 16px;
+      background: var(--ac);
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    pre {
+      background: #0b0f19;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      min-height: 90px;
+      overflow: auto;
+      color: #b8c0d6;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>☕ Démo : casser l'application (volontairement)</h1>
+    <p>Chaque bouton provoque une vraie erreur à un niveau différent. Ouvrez ensuite le tableau de bord : elles y sont
+      toutes, reliées par un même identifiant de requête.</p>
+    <div class="grid">
+      <button data-a="js"><span class="lvl">frontend</span><b>Exception JavaScript</b><small>TypeError non
+          interceptée</small></button>
+      <button data-a="promise"><span class="lvl">frontend</span><b>Promesse
+          rejetée</b><small>unhandledrejection</small></button>
+      <button data-a="/demo/api/forbidden"><span class="lvl">api · WARN</span><b>HTTP 403</b><small>Accès
+          refusé</small></button>
+      <button data-a="/demo/api/crash"><span class="lvl">backend</span><b>Crash serveur</b><small>ZeroDivisionError →
+          HTTP 500 + stack trace</small></button>
+      <button data-a="/demo/api/db-error"><span class="lvl">database</span><b>Requête SQL en erreur</b><small>Table
+          inexistante : base + back + front</small></button>
+      <button data-a="/demo/api/upstream"><span class="lvl">api externe</span><b>Service tiers
+          injoignable</b><small>Paiement en panne → HTTP 502</small></button>
+      <button data-a="burst"><span class="lvl">rafale</span><b>20 erreurs d'un coup</b><small>Pour voir l'histogramme
+          bouger</small></button>
+    </div>
+    <a class="cta" href="/">Ouvrir le tableau de bord →</a>
+    <h3>Dernière réponse</h3>
+    <pre id="out">Cliquez sur un bouton.</pre>
+  </main>
+  <script>
+    const out = document.getElementById('out');
+    async function call(url) {
+      const r = await fetch(url);
+      const body = await r.text();
+      out.textContent = `${url}\nHTTP ${r.status}\nX-Request-ID: ${r.headers.get('X-Request-ID')}\n\n${body}`;
+    }
+    document.querySelectorAll('button').forEach(b => b.onclick = async () => {
+      const a = b.dataset.a;
+      if (a === 'js') { setTimeout(() => { const cart = undefined; cart.items.length; }, 0); out.textContent = 'TypeError déclenchée.'; }
+      else if (a === 'promise') { Promise.reject(new Error('Chargement du panier impossible')); out.textContent = 'Promesse rejetée.'; }
+      else if (a === 'burst') {
+        const urls = ['/demo/api/crash', '/demo/api/db-error', '/demo/api/upstream', '/demo/api/forbidden'];
+        for (let i = 0; i < 20; i++) fetch(urls[i % 4]);
+        out.textContent = '20 requêtes envoyées.';
+      } else call(a);
+    });
+  </script>
+</body>
+
+</html>
