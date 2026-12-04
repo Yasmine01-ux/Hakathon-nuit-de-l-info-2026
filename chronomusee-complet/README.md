@@ -19,6 +19,15 @@ Sans clé IA, le copilote répond en mode dégradé à partir des fiches locales
 - La page `/admin/logs` affiche les 200 derniers événements enregistrés.
 - Protégez `/admin/logs` par une authentification avant toute mise en production.
 
+## Organisation du code
+
+- `app/` : pages, routes API et mise en page Next.js.
+- `components/chat/` : interface du copilote.
+- `components/layout/` : composants communs de présentation et gestion des erreurs.
+- `components/museum/` : éléments propres au musée.
+- `lib/data/` : chargement et recherche des fiches du musée.
+- `lib/server/` : base SQLite, journaux et gestion centralisée des erreurs API.
+
 ## Déploiement
 
 `better-sqlite3` nécessite un environnement Node.js avec disque persistant. Vercel et les plateformes serverless sans volume persistant ne conviennent pas à la conservation des logs SQLite. Utilisez un VPS ou un service Node.js avec stockage persistant.
